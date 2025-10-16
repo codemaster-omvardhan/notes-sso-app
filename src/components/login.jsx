@@ -1,15 +1,77 @@
-import { signInWithGoogle } from "../firebase";
+import React, { useState } from "react";
+import { auth, signInWithGoogle } from "../firebase";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { useNavigate, Link } from "react-router-dom";
+import "./login.css";
 
-export default function Login() {
+const Login = () => {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleGoogleLogin = async () => {
+    try {
+      await signInWithGoogle();
+      navigate("/notes");
+    } catch (error) {
+      console.error(error);
+      alert(error.message);
+    }
+  };
+
+  const handleEmailLogin = async (e) => {
+    e.preventDefault();
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      navigate("/notes");
+    } catch (error) {
+      console.error(error);
+      alert(error.message);
+    }
+  };
+
   return (
-    <div className="text-center bg-white p-8 rounded-xl shadow-md">
-      <h1 className="text-2xl mb-6 font-bold text-gray-700">Welcome to Notes App</h1>
-      <button
-        onClick={signInWithGoogle}
-        className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
-      >
-        Sign in with Google
-      </button>
+    <div className="login-container">
+      <div className="login-card">
+        <h1 className="login-title">Welcome Back!</h1>
+        <p className="login-subtitle">Sign in to continue</p>
+
+        <form onSubmit={handleEmailLogin}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button type="submit" className="login-btn primary">
+            Login
+          </button>
+        </form>
+
+        <p className="or-text">or</p>
+
+        <button className="login-btn google" onClick={handleGoogleLogin}>
+          <img
+            src="https://img.icons8.com/color/48/000000/google-logo.png"
+            alt="google"
+          />
+          Sign in with Google
+        </button>
+
+        <p className="signup-link">
+          Don't have an account? <Link to="/register">Sign up</Link>
+        </p>
+      </div>
     </div>
   );
-}
+};
+
+export default Login;

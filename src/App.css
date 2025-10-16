@@ -40,3 +40,16 @@
 .read-the-docs {
   color: #888;
 }
+
+/* App.css */
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  font-family: "Poppins", sans-serif;
+}
+
+
