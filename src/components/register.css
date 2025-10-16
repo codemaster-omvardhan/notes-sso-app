@@ -1,0 +1,105 @@
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh; /* Added to ensure it fills the screen vertically */
+  /* background-color: #f0f2f5; Added a background color like the previous version */
+}
+
+.register-card {
+  background: #fff;
+  width: 360px;
+  border-radius: 15px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.register-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.register-subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box; /* Added to ensure padding doesn't affect width */
+}
+
+input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+  outline: none;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.register-btn.primary {
+  background-color: #4caf50;
+  color: white;
+}
+
+.register-btn.primary:hover {
+  background-color: #43a047;
+}
+
+.register-btn.google {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  color: #444; /* Added for better text visibility */
+}
+
+.register-btn.google:hover {
+  background-color: #f8f8f8;
+}
+
+.register-btn.google img {
+  width: 20px;
+  height: 20px;
+}
+
+.or-text {
+  color: #777;
+  margin: 10px 0;
+}
+
+.login-link {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px; /* Added margin for spacing */
+}
+
+.login-link a {
+  color: #4caf50;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
